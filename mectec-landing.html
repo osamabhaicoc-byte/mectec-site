@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mectec — Performance-Aligned Acquisition Partner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#080808;
+  --black-2:#111111;
+  --black-3:#1c1c1c;
+  --orange:#E05C20;
+  --orange-hover:#c94e18;
+  --orange-muted:rgba(224,92,32,0.14);
+  --white:#F3F0EB;
+  --gray:#888888;
+  --border:rgba(255,255,255,0.08);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 60px;
+  background:rgba(8,8,8,0.94);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:padding .3s ease;
+}
+nav.scrolled{padding:13px 60px}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo svg{width:30px;height:30px;flex-shrink:0}
+.nav-logo-text{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:.08em;color:var(--white)}
+.nav-links{display:flex;align-items:center;gap:40px;list-style:none}
+.nav-links a{font-family:'DM Mono',monospace;font-size:11px;font-weight:400;letter-spacing:.09em;color:var(--gray);text-decoration:none;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:11px 22px;background:var(--orange);color:#fff;
+  font-family:'Outfit',sans-serif;font-size:11px;font-weight:500;
+  letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:2px;
+  transition:background .2s,transform .15s,box-shadow .2s;
+}
+.nav-cta:hover{background:var(--orange-hover);transform:translateY(-1px);box-shadow:0 8px 24px rgba(224,92,32,0.28)}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:90px 60px 80px;
+  position:relative;overflow:hidden;background:var(--black);
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 900px 700px at 75% 25%,rgba(224,92,32,0.055) 0%,transparent 65%),radial-gradient(ellipse 400px 400px at 20% 80%,rgba(224,92,32,0.018) 0%,transparent 65%);
+}
+.hero-grid{
+  position:absolute;inset:0;opacity:.022;
+  background-image:linear-gradient(var(--white) 1px,transparent 1px),linear-gradient(90deg,var(--white) 1px,transparent 1px);
+  background-size:68px 68px;
+}
+.hero-eyebrow{
+  position:relative;font-family:'DM Mono',monospace;font-size:11px;font-weight:500;
+  letter-spacing:.18em;color:var(--orange);text-transform:uppercase;margin-bottom:28px;
+  display:inline-flex;align-items:center;gap:14px;
+  opacity:0;transform:translateY(16px);animation:fadeUp .65s cubic-bezier(.16,1,.3,1) .1s forwards;
+}
+.hero-eyebrow::before{content:'';display:inline-block;width:30px;height:1px;background:var(--orange)}
+.hero-headline{
+  position:relative;font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(72px,10vw,140px);line-height:.88;letter-spacing:.01em;
+  color:var(--white);max-width:900px;
+  opacity:0;transform:translateY(32px);animation:fadeUp .8s cubic-bezier(.16,1,.3,1) .28s forwards;
+}
+.hero-headline em{font-style:normal;color:var(--orange)}
+.hero-sub{
+  position:relative;font-size:16px;font-weight:300;line-height:1.78;
+  color:rgba(243,240,235,.54);max-width:480px;margin-top:28px;
+  opacity:0;transform:translateY(16px);animation:fadeUp .7s cubic-bezier(.16,1,.3,1) .52s forwards;
+}
+.hero-actions{
+  position:relative;display:flex;align-items:center;gap:28px;margin-top:44px;
+  opacity:0;transform:translateY(16px);animation:fadeUp .7s cubic-bezier(.16,1,.3,1) .72s forwards;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:17px 36px;background:var(--orange);color:#fff;
+  font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;
+  letter-spacing:.07em;text-transform:uppercase;text-decoration:none;
+  border-radius:2px;border:none;cursor:pointer;
+  transition:background .2s,transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;
+}
+.btn-primary:hover{background:var(--orange-hover);transform:translateY(-3px);box-shadow:0 12px 32px rgba(224,92,32,0.32)}
+.btn-primary:active{transform:translateY(-1px)}
+.btn-primary svg,.btn-ghost svg{transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
+.btn-primary:hover svg,.btn-ghost:hover svg{transform:translateX(4px)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:9px;font-family:'Outfit',sans-serif;
+  font-size:12px;font-weight:400;letter-spacing:.07em;color:var(--gray);
+  text-decoration:none;text-transform:uppercase;transition:color .2s;
+}
+.btn-ghost:hover{color:var(--white)}
+
+.hero-aside{
+  position:absolute;right:60px;bottom:80px;
+  display:flex;flex-direction:column;gap:36px;align-items:flex-end;
+  opacity:0;transform:translateX(20px);animation:fadeLeft .75s cubic-bezier(.16,1,.3,1) 1s forwards;
+}
+.hero-stat{text-align:right}
+.hero-stat-divider{width:1px;height:28px;background:rgba(255,255,255,0.1)}
+.hero-stat-n{font-family:'Bebas Neue',sans-serif;font-size:48px;line-height:1;color:var(--white);letter-spacing:.02em}
+.hero-stat-n span{color:var(--orange)}
+.hero-stat-l{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-top:5px}
+
+/* TICKER */
+.ticker-wrap{background:var(--orange);padding:15px 0;overflow:hidden;position:relative}
+.ticker-track{display:flex;align-items:center;animation:tickerScroll 30s linear infinite;width:max-content}
+.ticker-item{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.92);white-space:nowrap;padding:0 32px}
+.ticker-sep{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.35);flex-shrink:0}
+@keyframes tickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SHARED */
+.section-tag{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.2em;color:var(--orange);text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.section-tag::before{content:'';display:inline-block;width:22px;height:1px;background:var(--orange);flex-shrink:0}
+.section-headline{font-family:'Bebas Neue',sans-serif;font-size:clamp(54px,6.5vw,92px);line-height:.90;letter-spacing:.02em}
+.section-headline em{font-style:normal;color:var(--orange)}
+.section-body{font-size:16px;font-weight:300;line-height:1.82;color:rgba(243,240,235,.6)}
+
+/* REFRAME */
+.reframe{padding:96px 60px 80px;background:var(--black)}
+.reframe-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:52% 44%;gap:60px;align-items:start}
+.reframe-left .section-headline{margin-bottom:28px}
+.reframe-right{display:flex;flex-direction:column;gap:2px}
+.rp{padding:30px 34px;background:var(--black-3);border-left:2px solid var(--orange);transition:background .25s,transform .25s cubic-bezier(.34,1.56,.64,1);cursor:default}
+.rp:hover{background:#222;transform:translateX(4px)}
+.rp-label{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
+.rp-text{font-size:14px;font-weight:300;line-height:1.78;color:rgba(243,240,235,.74)}
+
+/* MODEL */
+.model{padding:80px 60px 96px;background:var(--black-2)}
+.model-inner{max-width:1200px;margin:0 auto}
+.model-header{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-bottom:48px;align-items:end}
+.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.07);border-radius:3px;overflow:hidden}
+.mc{background:var(--black-3);padding:44px 36px;transition:background .25s;position:relative;overflow:hidden}
+.mc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.mc:hover{background:#222}
+.mc:hover::after{transform:scaleX(1)}
+.mc-n{font-family:'Bebas Neue',sans-serif;font-size:48px;line-height:1;color:rgba(243,240,235,.06);margin-bottom:20px}
+.mc-icon{width:42px;height:42px;background:rgba(224,92,32,0.24);border-radius:3px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;transition:background .25s}
+.mc:hover .mc-icon{background:rgba(224,92,32,0.38)}
+.mc-icon svg{width:18px;height:18px;stroke:var(--orange);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.mc-title{font-size:14px;font-weight:500;color:var(--white);margin-bottom:14px;line-height:1.45}
+.mc-body{font-size:13px;font-weight:300;line-height:1.8;color:rgba(243,240,235,.64)}
+
+/* BUILD */
+.build{padding:80px 60px 96px;background:var(--black)}
+.build-inner{max-width:1200px;margin:0 auto}
+.build-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.07);border-radius:3px;overflow:hidden;margin-top:52px}
+.bi{padding:38px 42px;background:var(--black-2);display:flex;gap:22px;align-items:flex-start;transition:background .25s}
+.bi:hover{background:var(--black-3)}
+.bi-n{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;color:var(--orange);padding-top:3px;flex-shrink:0;letter-spacing:.05em}
+.bi-title{font-size:14px;font-weight:500;color:var(--white);margin-bottom:9px}
+.bi-body{font-size:13px;font-weight:300;line-height:1.72;color:rgba(243,240,235,.6)}
+
+/* COMPARE */
+.compare{padding:80px 60px 96px;background:var(--black-2)}
+.compare-inner{max-width:1000px;margin:0 auto;text-align:center}
+.compare-inner .section-tag{justify-content:center}
+.compare-inner .section-tag::before{display:none}
+.compare-hl{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,6vw,80px);line-height:.92;letter-spacing:.02em;margin-bottom:52px}
+.compare-hl em{font-style:normal;color:var(--orange)}
+table.ct{width:100%;border-collapse:collapse;text-align:left}
+table.ct thead th{padding:14px 24px;font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,240,235,.6);border-bottom:1px solid rgba(255,255,255,0.1)}
+table.ct thead th:nth-child(2){color:var(--orange)}
+table.ct tbody tr{border-bottom:1px solid rgba(255,255,255,0.07);transition:background .18s}
+table.ct tbody tr:hover{background:rgba(255,255,255,.03)}
+table.ct td{padding:20px 24px;font-size:14px;font-weight:300;vertical-align:top;line-height:1.6}
+table.ct td:first-child{color:rgba(243,240,235,.58);font-size:13px}
+.yes{color:var(--orange);font-weight:500}
+.no{color:rgba(200,200,200,.48)}
+
+/* QUALIFY + FORM */
+.qualify{padding:80px 60px 96px;background:var(--black)}
+.qualify-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.qualify-left .section-headline{margin-bottom:22px}
+.qualify-list{list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:32px}
+.qualify-list li{display:flex;align-items:flex-start;gap:15px;font-size:14px;font-weight:300;line-height:1.65;color:rgba(243,240,235,.72)}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--orange);flex-shrink:0;margin-top:8px}
+
+/* FORM */
+.form-panel{background:var(--black-2);border:1px solid rgba(255,255,255,0.09);border-radius:3px;padding:48px 44px;box-shadow:0 24px 80px rgba(0,0,0,0.5)}
+.fp-title{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:.02em;color:var(--white);margin-bottom:8px}
+.fp-sub{font-size:13px;font-weight:300;color:var(--gray);margin-bottom:32px;line-height:1.65}
+.form-prog{display:flex;gap:5px;margin-bottom:32px}
+.prog-step{height:2px;flex:1;border-radius:2px;background:rgba(255,255,255,.08);transition:background .4s ease}
+.prog-step.active{background:var(--orange)}
+.prog-step.done{background:rgba(224,92,32,.4)}
+.fstep{display:none}
+.fstep.active{display:block;animation:stepIn .35s cubic-bezier(.16,1,.3,1)}
+@keyframes stepIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+.step-label{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:26px}
+.fg{margin-bottom:16px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:16px}
+.flabel{display:block;font-family:'DM Mono',monospace;font-size:10px;font-weight:400;letter-spacing:.11em;text-transform:uppercase;color:rgba(243,240,235,.44);margin-bottom:8px}
+.finput,.fselect,.ftextarea{
+  width:100%;padding:13px 15px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+  border-radius:2px;color:var(--white);font-family:'Outfit',sans-serif;font-size:14px;font-weight:300;
+  outline:none;transition:border-color .2s,background .2s;-webkit-appearance:none;
+}
+.finput:focus,.fselect:focus,.ftextarea:focus{border-color:rgba(224,92,32,.5);background:rgba(255,255,255,.06)}
+.finput::placeholder,.ftextarea::placeholder{color:rgba(150,150,150,.4)}
+.fselect{cursor:pointer}
+.fselect option{background:#111}
+.ftextarea{resize:vertical;min-height:86px;line-height:1.62}
+.check-group{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.check-item{display:flex;align-items:center;gap:12px;cursor:pointer}
+.check-item input[type=checkbox]{width:15px;height:15px;accent-color:var(--orange);cursor:pointer;flex-shrink:0}
+.check-item span{font-size:13px;font-weight:300;color:rgba(243,240,235,.7)}
+.fnav{display:flex;gap:12px;margin-top:28px;align-items:center}
+.btn-next{flex:1;padding:14px 24px;background:var(--orange);color:#fff;font-family:'Outfit',sans-serif;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border:none;border-radius:2px;cursor:pointer;transition:background .2s,transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
+.btn-next:hover{background:var(--orange-hover);transform:translateY(-2px);box-shadow:0 8px 24px rgba(224,92,32,0.28)}
+.btn-back{padding:14px 20px;background:transparent;color:var(--gray);font-family:'Outfit',sans-serif;font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,.12);border-radius:2px;cursor:pointer;transition:color .2s,border-color .2s}
+.btn-back:hover{color:var(--white);border-color:rgba(255,255,255,.22)}
+.form-disc{font-size:11px;font-weight:300;color:rgba(150,150,150,.5);text-align:center;margin-top:16px;line-height:1.72}
+.price-box{background:rgba(224,92,32,.08);border:1px solid rgba(224,92,32,.25);border-radius:3px;padding:24px 28px;margin-bottom:20px}
+.price-box-label{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
+.price-box-amount{font-family:'Bebas Neue',sans-serif;font-size:54px;line-height:1;color:var(--white);margin:6px 0 4px;letter-spacing:.02em}
+.price-box-note{font-size:11px;font-weight:300;color:rgba(180,180,180,.55);margin-bottom:12px}
+.price-box-covers{font-size:13px;font-weight:300;line-height:1.76;color:rgba(243,240,235,.64)}
+.state-disq{display:none;text-align:center;padding:52px 24px}
+.state-disq.on{display:block;animation:stepIn .4s cubic-bezier(.16,1,.3,1)}
+.disq-mark{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;color:var(--orange);text-transform:uppercase;margin-bottom:18px}
+.disq-title{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.02em;color:var(--white);margin-bottom:14px}
+.disq-text{font-size:14px;font-weight:300;line-height:1.78;color:rgba(243,240,235,.54);max-width:360px;margin:0 auto}
+.state-qual{display:none}
+.state-qual.on{display:block;animation:stepIn .4s cubic-bezier(.16,1,.3,1)}
+.qual-top{text-align:center;margin-bottom:32px}
+.qual-tag-txt{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:12px}
+.qual-title{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:.02em;color:var(--white);margin-bottom:10px}
+.qual-sub{font-size:13px;font-weight:300;line-height:1.72;color:rgba(243,240,235,.52);max-width:380px;margin:0 auto}
+.cal-wrap{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:3px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:700px}
+.calendly-inline-widget{min-width:100%;height:700px}
+
+/* CTA */
+.cta{padding:112px 60px;background:var(--black-2);text-align:center;position:relative;overflow:hidden}
+.cta-glow{position:absolute;inset:0;background:radial-gradient(ellipse 1000px 600px at 50% 50%,rgba(224,92,32,.04) 0%,transparent 70%);pointer-events:none}
+.cta-inner{position:relative;max-width:720px;margin:0 auto}
+.cta-hl{font-family:'Bebas Neue',sans-serif;font-size:clamp(62px,9vw,112px);line-height:.875;letter-spacing:.02em;margin-bottom:28px}
+.cta-hl em{font-style:normal;color:var(--orange)}
+.cta-sub{font-size:16px;font-weight:300;line-height:1.82;color:rgba(243,240,235,.46);margin-bottom:48px}
+
+/* FOOTER */
+footer{padding:38px 60px;background:var(--black);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.footer-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.footer-logo svg{width:24px;height:24px}
+.footer-logo-text{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.08em;color:var(--white)}
+.footer-copy{font-family:'DM Mono',monospace;font-size:11px;font-weight:300;letter-spacing:.06em;color:var(--gray)}
+.footer-links{display:flex;gap:28px;list-style:none}
+.footer-links a{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--white)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal.on{opacity:1;transform:translateY(0)}
+.reveal-delay-2{transition-delay:.2s}
+
+/* KEYFRAMES */
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes fadeLeft{to{opacity:1;transform:translateX(0)}}
+
+/* MOBILE */
+@media(max-width:960px){
+  nav{padding:15px 24px}
+  nav.scrolled{padding:12px 24px}
+  .nav-links{display:none}
+  .hero{padding:88px 24px 72px}
+  .hero-aside{display:none}
+  .reframe,.model,.build,.compare,.qualify,.cta{padding:64px 24px}
+  .reframe-inner,.model-header,.qualify-inner{grid-template-columns:1fr;gap:48px}
+  .model-grid{grid-template-columns:1fr}
+  .build-grid{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:20px;text-align:center;padding:32px 24px}
+  .form-panel{padding:32px 24px}
+}
+@media(max-width:540px){
+  .hero-headline{font-size:clamp(58px,16vw,90px)}
+  table.ct td{padding:14px 14px;font-size:13px}
+  table.ct thead th{padding:12px 14px}
+  .compare{padding:56px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo" aria-label="Mectec home">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="1" width="30" height="30" rx="2" stroke="#E05C20" stroke-width="1.3"/>
+      <path d="M7 23V9L16 18L25 9V23" stroke="#F3F0EB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7 16H11M21 16H25" stroke="#E05C20" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>
+    <span class="nav-logo-text">MECTEC</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how-it-works">The Model</a></li>
+    <li><a href="#what-we-build">What We Build</a></li>
+    <li><a href="#apply">Apply</a></li>
+  </ul>
+  <a href="#apply" class="nav-cta">
+    Apply for Partnership
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-eyebrow">Performance-Aligned Acquisition Partner</div>
+  <h1 class="hero-headline">We Get Paid<br>When You <em>Close.</em><br>Not Before.</h1>
+  <p class="hero-sub">No monthly retainer. No pay-per-lead. Mectec builds and operates your acquisition system — and earns exclusively on the closed revenue it generates for your business.</p>
+  <div class="hero-actions">
+    <a href="#apply" class="btn-primary">
+      Apply for Partnership
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+    <a href="#how-it-works" class="btn-ghost">
+      How It Works
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+  <div class="hero-aside">
+    <div class="hero-stat"><div class="hero-stat-n">0<span>%</span></div><div class="hero-stat-l">Monthly Retainer</div></div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat"><div class="hero-stat-n"><span>60</span>d</div><div class="hero-stat-l">Pilot Commitment</div></div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat"><div class="hero-stat-n">1<span>:1</span></div><div class="hero-stat-l">Partner Selectivity</div></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item">Zero Monthly Fees — Ever</span><span class="ticker-sep"></span>
+    <span class="ticker-item">Earned Only on Closed Revenue</span><span class="ticker-sep"></span>
+    <span class="ticker-item">You Cover Materials — We Build the System</span><span class="ticker-sep"></span>
+    <span class="ticker-item">Roofing &amp; Home Services</span><span class="ticker-sep"></span>
+    <span class="ticker-item">Selective Partnerships Only</span><span class="ticker-sep"></span>
+    <span class="ticker-item">60-Day Pilot. No Extended Obligation.</span><span class="ticker-sep"></span>
+    <span class="ticker-item">Zero Monthly Fees — Ever</span><span class="ticker-sep"></span>
+    <span class="ticker-item">Earned Only on Closed Revenue</span><span class="ticker-sep"></span>
+    <span class="ticker-item">You Cover Materials — We Build the System</span><span class="ticker-sep"></span>
+    <span class="ticker-item">Roofing &amp; Home Services</span><span class="ticker-sep"></span>
+    <span class="ticker-item">Selective Partnerships Only</span><span class="ticker-sep"></span>
+    <span class="ticker-item">60-Day Pilot. No Extended Obligation.</span><span class="ticker-sep"></span>
+  </div>
+</div>
+
+<!-- REFRAME -->
+<section class="reframe" id="how-it-works">
+  <div class="reframe-inner">
+    <div class="reframe-left reveal">
+      <div class="section-tag">The Problem</div>
+      <h2 class="section-headline">Every Agency Bills<br>Whether You Win<br><em>or Not.</em></h2>
+      <p class="section-body" style="margin-top:26px">You have written checks for $2,000, $5,000, $10,000 a month to firms that sent reports and invoices with complete indifference to whether you closed a single job. That is not a partnership. That is a retainer model built around their cash flow — not your results.<br><br>Mectec is structured on the opposite principle. There is no monthly fee. Our income is tied directly to your closed revenue — which creates an unambiguous operational incentive to perform.</p>
+    </div>
+    <div class="reframe-right reveal reveal-delay-2">
+      <div class="rp"><div class="rp-label">How It Works</div><div class="rp-text">You make a one-time investment to fund the construction of your acquisition system — ad accounts, funnels, CRM logic, automations, creative assets, and tracking infrastructure. Consider it a materials cost. Mectec supplies the operational expertise and labor. There is no recurring fee after that point.</div></div>
+      <div class="rp"><div class="rp-label">The Pilot Phase</div><div class="rp-text">The engagement begins with a structured 60-day pilot. You cover ad spend. Mectec operates the system. At the end of the pilot, both parties review the economics and make an informed decision on whether to continue — with no obligation on either side.</div></div>
+      <div class="rp"><div class="rp-label">Revenue Alignment</div><div class="rp-text">Mectec earns a share of closed revenue — nothing else. If the system does not generate closed jobs, Mectec does not generate income. That structure places the performance burden precisely where it belongs.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODEL -->
+<section class="model">
+  <div class="model-inner">
+    <div class="model-header reveal">
+      <div>
+        <div class="section-tag">The Structure</div>
+        <h2 class="section-headline">Three Phases.<br>One Clear<br>Principle.</h2>
+      </div>
+      <div><p class="section-body">A one-time build investment. A 60-day pilot. A performance-based ongoing partnership. Mectec earns exclusively on closed revenue — with no monthly fee at any stage of the engagement.</p></div>
+    </div>
+    <div class="model-grid reveal">
+      <div class="mc">
+        <div class="mc-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg></div>
+        <div class="mc-n">01</div>
+        <div class="mc-title">You Cover the Materials. We Build the System.</div>
+        <div class="mc-body">A one-time setup investment funds full acquisition infrastructure — ad accounts, funnels, CRM, automations, creative, and tracking. The system is yours. This is a capital deployment into your business, not a marketing service fee.</div>
+      </div>
+      <div class="mc">
+        <div class="mc-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div class="mc-n">02</div>
+        <div class="mc-title">60-Day Pilot. No Extended Obligation.</div>
+        <div class="mc-body">The pilot is a controlled, data-driven test of the system's output. You cover ad spend. Mectec manages execution. At day 60, both parties assess the economics before committing to anything further.</div>
+      </div>
+      <div class="mc">
+        <div class="mc-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div class="mc-n">03</div>
+        <div class="mc-title">Mectec Earns on Closed Revenue. Nothing Else.</div>
+        <div class="mc-body">There is no monthly management fee. Mectec receives a defined percentage of revenue generated through the system. If jobs do not close, Mectec does not earn. The model eliminates misaligned incentives by design.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILD -->
+<section class="build" id="what-we-build">
+  <div class="build-inner">
+    <div class="reveal">
+      <div class="section-tag">What Gets Built</div>
+      <h2 class="section-headline">A Complete Infrastructure<br>for Inbound Job Generation</h2>
+    </div>
+    <div class="build-grid reveal">
+      <div class="bi"><div class="bi-n">01</div><div><div class="bi-title">Paid Acquisition System</div><div class="bi-body">Ad account architecture, campaign logic, targeting, and budget optimization — engineered to generate consistent, qualified volume in your service area.</div></div></div>
+      <div class="bi"><div class="bi-n">02</div><div><div class="bi-title">Lead Flow Infrastructure</div><div class="bi-body">Landing pages, funnel structure, and conversion assets developed for home service operators — not repurposed from unrelated industries.</div></div></div>
+      <div class="bi"><div class="bi-n">03</div><div><div class="bi-title">CRM Logic &amp; Automation</div><div class="bi-body">Follow-up sequences, pipeline structure, and automated workflows that ensure every inbound lead is contacted, qualified, and tracked without manual gaps.</div></div></div>
+      <div class="bi"><div class="bi-n">04</div><div><div class="bi-title">Attribution &amp; Analytics</div><div class="bi-body">Full visibility from initial ad impression to closed job. Every dollar of ad spend is accounted for. Operational decisions are made from data, not assumptions.</div></div></div>
+      <div class="bi"><div class="bi-n">05</div><div><div class="bi-title">Positioning &amp; Content System</div><div class="bi-body">Messaging infrastructure and content production that establish market authority and differentiate your business beyond competing on price alone.</div></div></div>
+      <div class="bi"><div class="bi-n">06</div><div><div class="bi-title">Ongoing Optimization</div><div class="bi-body">The system is refined continuously — ad performance, conversion rates, lead quality, and response speed. Acquisition infrastructure is a living operation, not a static build.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="compare">
+  <div class="compare-inner">
+    <div class="section-tag reveal" style="justify-content:center">The Difference</div>
+    <h2 class="compare-hl reveal">What You've Experienced<br>vs. <em>How This Works</em></h2>
+    <table class="ct reveal">
+      <thead>
+        <tr><th></th><th>Mectec</th><th>Agency / Lead Vendor</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Monthly fee</td><td class="yes">None — at any stage</td><td class="no">$1,500 – $10,000+/month, results optional</td></tr>
+        <tr><td>When does the partner earn?</td><td class="yes">Only when you close jobs</td><td class="no">First of the month, regardless of output</td></tr>
+        <tr><td>Lead exclusivity</td><td class="yes">Your system, your leads — exclusively</td><td class="no">Same contact sold to multiple competitors</td></tr>
+        <tr><td>What you own at the end</td><td class="yes">A fully operational acquisition system</td><td class="no">Nothing — it stops when payments stop</td></tr>
+        <tr><td>Performance incentive</td><td class="yes">Direct — Mectec's income depends on closings</td><td class="no">None. The invoice arrives either way.</td></tr>
+        <tr><td>Commitment required</td><td class="yes">60-day pilot, then a mutual decision</td><td class="no">3 to 12-month contracts, locked in upfront</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- QUALIFY + FORM -->
+<section class="qualify" id="apply">
+  <div class="qualify-inner">
+    <div class="reveal">
+      <div class="section-tag">Partnership Criteria</div>
+      <h2 class="section-headline">We Work With<br>Operators,<br>Not Everyone.</h2>
+      <p class="section-body" style="margin-top:20px">Mectec maintains a deliberately small partner roster. The model requires a specific operator profile — one with the operational maturity, capacity, and commitment to make the economics work for both parties.<br><br>This is not a fit for early-stage businesses, operations without fulfillment bandwidth, or owners seeking a zero-cost trial. It is designed for established contractors prepared to approach acquisition as a business infrastructure decision.</p>
+      <ul class="qualify-list">
+        <li><span class="dot"></span>Established home service business generating consistent revenue</li>
+        <li><span class="dot"></span>Operational capacity to absorb higher inbound job volume</li>
+        <li><span class="dot"></span>Owner or founding partner with full decision-making authority</li>
+        <li><span class="dot"></span>Prepared to invest in system construction — not seeking a cost-free trial</li>
+        <li><span class="dot"></span>Able to cover ad spend as part of the operating agreement</li>
+        <li><span class="dot"></span>Roofing, contracting, or adjacent home service vertical</li>
+      </ul>
+    </div>
+
+    <div class="reveal reveal-delay-2" id="form-anchor">
+      <div class="form-panel">
+        <div id="form-active">
+          <div class="fp-title">Partnership Application</div>
+          <div class="fp-sub">Four sections. Approximately three minutes. Applications are reviewed directly by Mectec — responses within 48 hours.</div>
+          <div class="form-prog">
+            <div class="prog-step active" id="ps1"></div>
+            <div class="prog-step" id="ps2"></div>
+            <div class="prog-step" id="ps3"></div>
+            <div class="prog-step" id="ps4"></div>
+          </div>
+
+          <!-- STEP 1 -->
+          <div class="fstep active" id="s1">
+            <div class="step-label">01 / 04 — Contact &amp; Authority</div>
+            <div class="frow">
+              <div class="fg"><label class="flabel">Full Name</label><input type="text" class="finput" id="f-name" placeholder="First and last" autocomplete="name"></div>
+              <div class="fg"><label class="flabel">Business Name</label><input type="text" class="finput" id="f-biz" placeholder="Company name"></div>
+            </div>
+            <div class="frow">
+              <div class="fg"><label class="flabel">Email Address</label><input type="email" class="finput" id="f-email" placeholder="you@company.com" autocomplete="email"></div>
+              <div class="fg"><label class="flabel">Phone Number</label><input type="tel" class="finput" id="f-phone" placeholder="+1 (000) 000-0000" autocomplete="tel"></div>
+            </div>
+            <div class="frow">
+              <div class="fg"><label class="flabel">City &amp; State</label><input type="text" class="finput" id="f-city" placeholder="e.g. Dallas, TX"></div>
+              <div class="fg">
+                <label class="flabel">Your Role</label>
+                <select class="fselect" id="f-role">
+                  <option value="" disabled selected>Select your role</option>
+                  <option value="owner">Owner / Founder</option>
+                  <option value="partner">Business Partner</option>
+                  <option value="ops">Operations Manager</option>
+                  <option value="sales">Sales Manager</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="fnav"><button class="btn-next" onclick="go(1)">Continue →</button></div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="fstep" id="s2">
+            <div class="step-label">02 / 04 — Business Profile</div>
+            <div class="fg">
+              <label class="flabel">How long has this business been operating?</label>
+              <select class="fselect" id="f-tenure">
+                <option value="" disabled selected>Select range</option>
+                <option value="lt1">Less than 12 months</option>
+                <option value="1to2">1 – 2 years</option>
+                <option value="3to5">3 – 5 years</option>
+                <option value="5plus">5+ years</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label class="flabel">Average closed jobs per month (current)</label>
+              <select class="fselect" id="f-jobs">
+                <option value="" disabled selected>Select range</option>
+                <option value="0to5">Fewer than 5 jobs/month</option>
+                <option value="6to15">6 – 15 jobs/month</option>
+                <option value="16to30">16 – 30 jobs/month</option>
+                <option value="30plus">30+ jobs/month</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label class="flabel">Primary trade / service type</label>
+              <select class="fselect" id="f-trade">
+                <option value="" disabled selected>Select trade</option>
+                <option>Roofing</option><option>General Contracting</option><option>HVAC</option>
+                <option>Plumbing</option><option>Electrical</option><option>Landscaping / Hardscaping</option>
+                <option>Painting</option><option>Other Home Services</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label class="flabel">Where does most of your work originate today?</label>
+              <div class="check-group" style="margin-top:10px">
+                <label class="check-item"><input type="checkbox" value="referrals"><span>Referrals and word of mouth</span></label>
+                <label class="check-item"><input type="checkbox" value="canvassing"><span>Door-to-door / canvassing</span></label>
+                <label class="check-item"><input type="checkbox" value="paid-ads"><span>Paid advertising (Google, Meta, etc.)</span></label>
+                <label class="check-item"><input type="checkbox" value="seo"><span>Organic search / SEO</span></label>
+                <label class="check-item"><input type="checkbox" value="insurance"><span>Insurance claim referrals</span></label>
+                <label class="check-item"><input type="checkbox" value="vendors"><span>Third-party lead vendors (Angi, HomeAdvisor, etc.)</span></label>
+              </div>
+            </div>
+            <div class="fnav"><button class="btn-back" onclick="back(2)">← Back</button><button class="btn-next" onclick="go(2)">Continue →</button></div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="fstep" id="s3">
+            <div class="step-label">03 / 04 — Capacity &amp; Operations</div>
+            <div class="fg">
+              <label class="flabel">If qualified inbound calls came in consistently, how many additional jobs per month could your operation absorb without compromising quality?</label>
+              <select class="fselect" id="f-cap">
+                <option value="" disabled selected>Select range</option>
+                <option value="0">None — we are currently at full capacity</option>
+                <option value="1to5">1 – 5 additional jobs</option>
+                <option value="6to15">6 – 15 additional jobs</option>
+                <option value="15plus">15 or more additional jobs</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label class="flabel">Who is responsible for closing new leads at your company?</label>
+              <select class="fselect" id="f-closer">
+                <option value="" disabled selected>Select one</option>
+                <option>I handle it personally</option>
+                <option>A dedicated sales representative or team</option>
+                <option>No defined process — it varies</option>
+              </select>
+            </div>
+            <div class="fg"><label class="flabel">What typically causes you to decline a job?</label><textarea class="ftextarea" id="f-decline" placeholder="e.g. outside service area, job too small, wrong type of work, scheduling conflict"></textarea></div>
+            <div class="fg"><label class="flabel">What frustrates you most about how inbound leads arrive today?</label><textarea class="ftextarea" id="f-frustration" placeholder="Be direct — this helps us evaluate alignment"></textarea></div>
+            <div class="fnav"><button class="btn-back" onclick="back(3)">← Back</button><button class="btn-next" onclick="go(3)">Continue →</button></div>
+          </div>
+
+          <!-- STEP 4 -->
+          <div class="fstep" id="s4">
+            <div class="step-label">04 / 04 — Partnership Readiness</div>
+            <div class="fg">
+              <label class="flabel">Have you previously worked with a marketing agency or lead vendor?</label>
+              <select class="fselect" id="f-agency">
+                <option value="" disabled selected>Select one</option>
+                <option value="bad">Yes — the experience was largely negative</option>
+                <option value="ok">Yes — it was a reasonable experience</option>
+                <option value="no">No — I have not worked with one</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label class="flabel">Are you prepared to cover ad spend as part of the operating agreement?</label>
+              <select class="fselect" id="f-adspend">
+                <option value="" disabled selected>Select one</option>
+                <option value="yes">Yes — I understand ad spend is required</option>
+                <option value="discuss">I would need to understand the projected spend before confirming</option>
+                <option value="no">No — I am not in a position to cover ad spend</option>
+              </select>
+            </div>
+            <div class="price-box">
+              <div class="price-box-label">One-Time Build Investment</div>
+              <div class="price-box-amount">$1,500</div>
+              <div class="price-box-note">Covers full system construction — not a service fee, not a retainer</div>
+              <div class="price-box-covers">Includes: ad creative production, funnel build, CRM configuration, lead tracking setup, automation build, and content system. Mectec's ongoing compensation comes exclusively from a percentage of closed revenue — nothing else.</div>
+            </div>
+            <div class="fg">
+              <label class="flabel">Are you comfortable with the $1,500 one-time build investment described above?</label>
+              <select class="fselect" id="f-setup">
+                <option value="" disabled selected>Select one</option>
+                <option value="yes">Yes — I understand what it covers and I am prepared to proceed</option>
+                <option value="discuss">I have questions — I would like to discuss before deciding</option>
+                <option value="no">No — I am not in a position to make that investment</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label class="flabel">Are you comfortable with a model where Mectec earns exclusively on closed revenue — with no monthly fee?</label>
+              <select class="fselect" id="f-revshare">
+                <option value="" disabled selected>Select one</option>
+                <option value="yes">Yes — that structure is clear and makes sense to me</option>
+                <option value="discuss">I have questions about how that is structured</option>
+                <option value="no">No — I would prefer a fixed fee arrangement</option>
+              </select>
+            </div>
+            <div class="fnav"><button class="btn-back" onclick="back(4)">← Back</button><button class="btn-next" onclick="submit()">Submit Application →</button></div>
+            <p class="form-disc">All applications are reviewed by Mectec directly. Your information is confidential and will not be shared with third parties. Response within 48 hours.</p>
+          </div>
+        </div>
+
+        <!-- DISQUALIFIED -->
+        <div class="state-disq" id="state-disq">
+          <div class="disq-mark">Application Reviewed</div>
+          <div class="disq-title" id="disq-title">Not the Right Fit — At This Stage</div>
+          <div class="disq-text" id="disq-text">Based on your responses, Mectec may not be the appropriate model for your business at this point. We appreciate your time and encourage you to revisit when your situation evolves.</div>
+        </div>
+
+        <!-- QUALIFIED → CALENDLY -->
+        <div class="state-qual" id="state-qual">
+          <div class="qual-top">
+            <div class="qual-tag-txt">Application Approved</div>
+            <div class="qual-title">You Qualify. Let's Talk.</div>
+            <div class="qual-sub">Select a time below. We will have reviewed your application before the call — expect a focused, direct conversation about whether the economics work for both parties.</div>
+          </div>
+          <div class="cal-wrap">
+            <div class="calendly-inline-widget" data-url="https://calendly.com/mectec/feasibility?hide_gdpr_banner=1&background_color=111111&text_color=F3F0EB&primary_color=E05C20"></div>
+            <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-glow"></div>
+  <div class="cta-inner reveal">
+    <h2 class="cta-hl">Done Paying Monthly<br>for <em>Uncertainty.</em></h2>
+    <p class="cta-sub">If you operate an established home service business and you are prepared for a growth partner whose income depends entirely on your closed revenue — the application takes three minutes.</p>
+    <a href="#apply" class="btn-primary">Apply for Partnership</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo" aria-label="Mectec">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="1" width="30" height="30" rx="2" stroke="#E05C20" stroke-width="1.3"/>
+      <path d="M7 23V9L16 18L25 9V23" stroke="#F3F0EB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7 16H11M21 16H25" stroke="#E05C20" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>
+    <span class="footer-logo-text">MECTEC</span>
+  </a>
+  <div class="footer-copy">© 2025 Mectec. All rights reserved.</div>
+  <ul class="footer-links">
+    <li><a href="#">Privacy</a></li>
+    <li><a href="#">Terms</a></li>
+    <li><a href="#apply">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+var cur=1,total=4;
+function showStep(n){
+  for(var i=1;i<=total;i++){
+    var s=document.getElementById('s'+i),p=document.getElementById('ps'+i);
+    if(s)s.classList.toggle('active',i===n);
+    if(p){p.classList.remove('active','done');if(i===n)p.classList.add('active');else if(i<n)p.classList.add('done');}
+  }
+  cur=n;
+  document.getElementById('form-anchor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function validate(step){
+  if(step===1){
+    var n=document.getElementById('f-name').value.trim(),b=document.getElementById('f-biz').value.trim(),
+        e=document.getElementById('f-email').value.trim(),p=document.getElementById('f-phone').value.trim(),
+        c=document.getElementById('f-city').value.trim(),r=document.getElementById('f-role').value;
+    if(!n||!b||!e||!p||!c||!r){showErr('Please complete all fields before continuing.');return false;}
+    if(r==='ops'||r==='sales'||r==='other')return'not_owner';
+  }
+  if(step===2){
+    var t=document.getElementById('f-tenure').value,j=document.getElementById('f-jobs').value,tr=document.getElementById('f-trade').value;
+    if(!t||!j||!tr){showErr('Please complete all fields before continuing.');return false;}
+    if(t==='lt1')return'too_new';if(j==='0to5')return'low_volume';
+  }
+  if(step===3){
+    var cap=document.getElementById('f-cap').value,cl=document.getElementById('f-closer').value;
+    if(!cap||!cl){showErr('Please complete all fields before continuing.');return false;}
+    if(cap==='0')return'no_capacity';
+  }
+  return true;
+}
+function showErr(msg){
+  var old=document.getElementById('form-error');if(old)old.remove();
+  var err=document.createElement('p');err.id='form-error';
+  err.style.cssText='font-size:12px;color:#E05C20;margin-bottom:10px;font-family:DM Mono,monospace;letter-spacing:.06em;';
+  err.textContent=msg;
+  var nav=document.querySelector('.fstep.active .fnav');
+  if(nav)nav.parentNode.insertBefore(err,nav);
+  setTimeout(function(){if(err.parentNode)err.remove();},3500);
+}
+function disqualify(reason){
+  var msgs={
+    not_owner:{t:'Please Forward This to the Decision Maker',b:'Partnership conversations at Mectec begin with the business owner or founding partner. If that is a different person at your company, we encourage you to share this page with them directly.'},
+    too_new:{t:'Not the Right Fit — At This Stage',b:'Our model is designed for businesses with established operational foundations. A minimum of 12 months in operation is required. We encourage you to apply again once that milestone is reached.'},
+    low_volume:{t:"Let's Revisit When Volume Has Grown",b:'At fewer than 5 closed jobs per month, the economics of a performance partnership may not be optimal for your current stage. We encourage you to apply again as volume increases.'},
+    no_capacity:{t:'Capacity Is Currently Committed',b:'If your operation does not have bandwidth to absorb additional work, introducing a new acquisition system would create operational strain rather than growth. Apply again when capacity becomes available.'},
+    no_adspend:{t:'Ad Spend Is a Core Requirement',b:'Paid distribution requires client-funded ad spend. Without the ability to allocate ad budget, the acquisition system cannot function as designed. We are not a fit at this stage.'},
+    no_setup:{t:'Investment Readiness Is Required',b:'The one-time build investment funds the construction of the system that will drive revenue for your business. It is a prerequisite for the partnership. Revisit when conditions allow.'},
+    no_revshare:{t:'Our Structure May Not Be the Right Fit',b:'Mectec operates exclusively on a performance-based revenue share model with no monthly fee. If a fixed-fee structure is preferred, there are conventional agencies better suited to that arrangement.'}
+  };
+  var m=msgs[reason]||{t:'Not the Right Fit — Right Now',b:'Based on your responses, Mectec may not be the appropriate model at this stage. We appreciate your time.'};
+  document.getElementById('disq-title').textContent=m.t;
+  document.getElementById('disq-text').textContent=m.b;
+  document.getElementById('form-active').style.display='none';
+  document.getElementById('state-disq').classList.add('on');
+  document.getElementById('state-qual').classList.remove('on');
+  document.getElementById('form-anchor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function go(step){var r=validate(step);if(r===false)return;if(typeof r==='string'){disqualify(r);return;}if(step<total)showStep(step+1);}
+function back(step){if(step>1)showStep(step-1);}
+function submit(){
+  var a=document.getElementById('f-adspend').value,s=document.getElementById('f-setup').value,r=document.getElementById('f-revshare').value;
+  if(!a||!s||!r){showErr('Please complete all fields before submitting.');return;}
+  if(a==='no'){disqualify('no_adspend');return;}
+  if(s==='no'){disqualify('no_setup');return;}
+  if(r==='no'){disqualify('no_revshare');return;}
+  document.getElementById('form-active').style.display='none';
+  document.getElementById('state-disq').classList.remove('on');
+  document.getElementById('state-qual').classList.add('on');
+  document.getElementById('form-anchor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target);}});},{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+var navEl=document.getElementById('main-nav');
+window.addEventListener('scroll',function(){if(window.scrollY>60)navEl.classList.add('scrolled');else navEl.classList.remove('scrolled');},{passive:true});
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var href=this.getAttribute('href');if(href==='#')return;
+    var t=document.querySelector(href);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+</body>
+</html>
